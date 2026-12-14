@@ -1,0 +1,3 @@
+done: Read the project walkthrough
+open: Trace a task from file to counter
+open: Try an invalid input line
