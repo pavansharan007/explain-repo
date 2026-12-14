@@ -1,6 +1,7 @@
 ---
 name: explain-repo
 description: Explain an unfamiliar repository for developer onboarding, map its architecture, or trace a feature across files using verified source references.
+license: MIT
 ---
 
 # Explain a repository
@@ -19,8 +20,8 @@ Inspect the repository read-only by default. Run project code only when the user
 
 ## 1. Establish scope and identify entry points
 
-1. Resolve the user's target path or use the active workspace. Find the repository root and honor any narrower scope. Ask for a target only when the workspace and request leave it unresolved.
-2. Inventory tracked paths with `git ls-files` when Git is available. Account for relevant untracked working files when the active checkout differs from that inventory. In a non-Git folder, use the host's file listing or search tool. Filter generated output, vendored code, caches, and dependency directories even if they appear in the inventory. Inspect manifests and lockfiles selectively when they answer an architecture or tooling question.
+1. Resolve the user's target path or use the active workspace. Find the repository root and honor any narrower scope. When the user supplies a snapshot, treat it as the available evidence and describe coverage accordingly. Ask for a target only when the request and available files leave it unresolved.
+2. Inventory tracked paths with `git ls-files` when Git and a shell are available. Account for relevant untracked working files when the active checkout differs from that inventory. Otherwise, use the host's file listing, search tool, or supplied file inventory. Filter generated output, vendored code, caches, and dependency directories even if they appear in the inventory. Inspect manifests and lockfiles selectively when they answer an architecture or tooling question.
 3. Read orientation docs, applicable repository instructions, manifests, workspace declarations, and likely entry points. Cross-check README claims against live registration and configuration. For a new stack or a hybrid repository, use [the archetype guide](references/archetypes.md) to select candidate entry points and flows.
 4. Estimate authored source and package counts. Identify runnable units, shared packages, and likely boundaries before expanding the exploration.
 

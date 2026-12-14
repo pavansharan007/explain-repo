@@ -23,6 +23,6 @@ State the project's purpose and mental model in a few sentences. Include a compa
 ## Diagrams and source links
 
 - Use Mermaid where supported and a compact text diagram otherwise. Use short node IDs and quoted labels in flowcharts, and aliases for file or module names in sequence diagrams. Split a crowded graph at a meaningful boundary.
-- In Codex chat, link to the absolute local path and starting line, for example `[cli.py](/absolute/path/cli.py:24)`. Wrap the target in angle brackets if it contains spaces. Use the active client's supported notation in other hosts.
+- In chat, use the active client's supported file-link notation. Codex accepts links like `[cli.py](/absolute/path/cli.py:24)`. Wrap the target in angle brackets if it contains spaces. When link syntax is unknown or only a snapshot is available, cite the repository-relative path and starting line as text.
 - In exported Markdown, use repository-relative links that resolve from the output file. Add line numbers in the prose when the renderer does not support anchors on source links. Use committed revision permalinks when the user needs stable line anchors and the cited revision is available remotely.
 - When several files share a basename, make their package or directory clear in the link label. Anchor claims to the inspected implementation or registration site where possible.

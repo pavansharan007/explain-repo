@@ -1,28 +1,28 @@
 # explain-repo
 
-`explain-repo` is a Codex skill for developers joining an unfamiliar codebase. It maps the architecture, follows real code paths across files, and shows where to start reading. Walkthroughs link to the files and symbols behind their claims.
+`explain-repo` gives developers a senior-engineer walkthrough of an unfamiliar codebase. It maps the architecture, traces execution across files, and links the code that supports each important claim.
 
-## Install in Codex
+## Quick start
 
-Ask Codex to install the skill from this repository:
+From the repository you want to inspect, install the skill and select your coding agent.
 
-```text
-$skill-installer Install skills/explain-repo from https://github.com/pavansharan007/explain-repo
+```sh
+npx skills add pavansharan007/explain-repo --skill explain-repo
 ```
 
-For manual installation, copy the entire [`skills/explain-repo`](skills/explain-repo) directory into `~/.agents/skills/` for personal use or into `.agents/skills/` at the root of the repository you want to inspect. In either case, the copied directory should contain `explain-repo/SKILL.md` and its `references/` directory. See the [Codex skills documentation](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) for discovery and troubleshooting.
+In that agent, ask **“Use the explain-repo skill to walk me through this repository.”**
 
-## Use it
+The package follows the Agent Skills format. The installer supports Codex, Claude Code, Cursor, GitHub Copilot, and other coding agents. See the [compatibility and installation guide](docs/installation.md) for agent IDs, manual installation, and a fallback for editors without skill discovery. [Agent Skills specification](https://agentskills.io/specification)
 
-Open a Codex session in the repository you want to understand. Mention `$explain-repo` to choose it explicitly. Codex can also select the skill from a matching natural-language request.
+## Choose a walkthrough
 
 | Mode | Example prompt | What you get |
 | --- | --- | --- |
-| Full Tour | `$explain-repo Walk me through this repository.` | Annotated tree, architecture diagram, core execution paths, state and config, invariants, dev workflow, and reading order. |
-| Focused Deep-Dive | `$explain-repo Trace how a retryable error reaches the worker queue.` | A scoped map and a step-by-step trace through the files and symbols that implement the behavior. |
-| Quick Brief | `$explain-repo Give me a 60-second overview of this repo.` | A mental model, a compact tree, one core flow, and the first files to open. |
+| Full Tour | “Walk me through this repository.” | An annotated tree, module boundaries, core execution paths, state and configuration, invariants, and a reading order. |
+| Focused Deep-Dive | “Use explain-repo to trace how a failed job gets retried.” | A scoped map and the actual file-to-file handoffs for the requested behavior. |
+| Quick Brief | “Use explain-repo to give me a 60-second overview.” | A mental model, a compact tree, one flow, and the first files to open. |
 
-The skill reads the checkout and delivers in chat by default. Ask to save the result as `ARCHITECTURE.md` or `ONBOARDING.md` when you want a file. For large repos, it maps the major packages, verifies representative paths, and reports which areas it could only map or could not inspect.
+The skill reads the checkout and delivers in chat by default. Ask to save the result as `ARCHITECTURE.md` or `ONBOARDING.md` when you want a file. On large repos, it traces representative paths and reports inspection coverage.
 
 ## Worked example
 
@@ -30,10 +30,12 @@ The [task summary CLI walkthrough](examples/task-summary/WALKTHROUGH.md) shows w
 
 ## Repository layout
 
-- [`skills/explain-repo/`](skills/explain-repo) is the complete installable skill. Its references define archetypes and output formats.
-- [`examples/task-summary/`](examples/task-summary) contains a small sample project and its walkthrough.
+- [`skills/explain-repo/`](skills/explain-repo) contains the complete installable skill, its references, and its license.
+- [`docs/`](docs) contains the installation and compatibility guide.
+- [`examples/task-summary/`](examples/task-summary) contains a small CLI and its walkthrough.
+- [`tests/`](tests) checks the package, documentation links, and sample CLI behavior.
 
-The skill itself is Markdown and requires no runtime packages. The sample CLI uses Node.js.
+The skill itself requires no runtime packages. See [Contributing](CONTRIBUTING.md) to run the repository checks or test an installation from a local checkout.
 
 ## License
 
