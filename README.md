@@ -10,6 +10,8 @@ From the repository you want to inspect, install the skill and select your codin
 npx skills add pavansharan007/explain-repo --skill explain-repo
 ```
 
+For OpenCode, run `npx skills add pavansharan007/explain-repo --skill explain-repo --agent opencode --copy --yes`, then mention `@explain-repo` in a prompt. The [OpenCode setup guide](docs/installation.md#opencode) also covers the optional slash command.
+
 In that agent, ask **“Use the explain-repo skill to walk me through this repository.”**
 
 The package follows the Agent Skills format. The installer supports Codex, Claude Code, Cursor, GitHub Copilot, and other coding agents. See the [compatibility and installation guide](docs/installation.md) for agent IDs, manual installation, and a fallback for editors without skill discovery. [Agent Skills specification](https://agentskills.io/specification)
